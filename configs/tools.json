@@ -1,0 +1,59 @@
+{
+  "tools": [
+    {
+      "name": "list_files",
+      "command": "ls",
+      "args": ["-la"],
+      "timeout": 5,
+      "working_dir": "",
+      "allowed_roles": ["architect_ai", "developer_ai", "deploy_ai"],
+      "env": {},
+      "restrict_env": false
+    },
+    {
+      "name": "run_tests",
+      "command": "go",
+      "args": ["test", "-v", "./..."],
+      "timeout": 120,
+      "working_dir": "",
+      "allowed_roles": ["developer_ai", "deploy_ai"],
+      "env": {
+        "CGO_ENABLED": "0"
+      },
+      "restrict_env": false
+    },
+    {
+      "name": "build",
+      "command": "go",
+      "args": ["build", "-ldflags=-s -w", "-o", "/tmp/ai-tool-runner-out", "./cmd/server"],
+      "timeout": 60,
+      "working_dir": "",
+      "allowed_roles": ["developer_ai", "deploy_ai"],
+      "env": {
+        "CGO_ENABLED": "0",
+        "GOOS": "linux"
+      },
+      "restrict_env": false
+    },
+    {
+      "name": "deploy",
+      "command": "make",
+      "args": ["deploy"],
+      "timeout": 300,
+      "working_dir": "",
+      "allowed_roles": ["deploy_ai"],
+      "env": {},
+      "restrict_env": false
+    },
+    {
+      "name": "disk_usage",
+      "command": "df",
+      "args": ["-h"],
+      "timeout": 5,
+      "working_dir": "",
+      "allowed_roles": ["architect_ai", "developer_ai", "deploy_ai"],
+      "env": {},
+      "restrict_env": true
+    }
+  ]
+}

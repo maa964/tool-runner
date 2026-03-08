@@ -1,0 +1,6 @@
+ai-tool-runner
+logs/*.jsonl
+*.test
+*.out
+roadmap.md
+claude.md

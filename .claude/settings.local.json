@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod tidy)",
+      "Bash(export PATH=$PATH:/usr/local/go/bin)",
+      "Bash(go version)",
+      "Read(//usr/local/go/bin/**)",
+      "Read(//home/masahiro/go/bin/**)",
+      "Read(//snap/bin/**)",
+      "Read(//opt/**)",
+      "Read(//usr/local/**)",
+      "Read(//home/masahiro/**)",
+      "Bash(apt list --installed)",
+      "Bash(dpkg -l golang*)"
+    ]
+  }
+}
